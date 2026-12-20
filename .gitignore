@@ -1,0 +1,37 @@
+# Dependencies and build output
+node_modules/
+server/vendor/
+server/.phpunit.cache/
+server/clover.xml
+malzimail-*.zip
+malzimail-*.zip.sha256
+
+# Data of a local instance; only the empty template belongs into the repository
+server/storage/*
+!server/storage/.htaccess
+!server/storage/legal/
+server/storage/legal/*
+!server/storage/legal/angaben-vorlage.txt
+
+# Access data and key files. Google names its key files <project>-<12 hex digits>.json.
+.env
+.env.*
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
+*service-account*.json
+*sa-key*.json
+client_secret*.json
+*.pem
+*.p12
+*.key
+
+# Local notes, drafts, editors and system files
+*-private/
+/CLAUDE.md
+/docs/links.md
+/docs/roadmap.md
+/prototype-*/
+.claude/
+.idea/
+.vscode/
+.DS_Store
+*.log

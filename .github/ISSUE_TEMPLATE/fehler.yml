@@ -1,0 +1,47 @@
+name: Fehler melden
+description: Etwas funktioniert nicht so, wie es in den Anleitungen steht.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke fürs Melden! Bitte **keine** Passwörter, Workshop-Links, Schlüsseldateien oder persönlichen Daten eintragen.
+        Sicherheitslücken bitte [vertraulich melden](https://github.com/malziland/malziMAIL/blob/main/SECURITY.md).
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Und was hättest du stattdessen erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Wie lässt es sich nachstellen?
+      placeholder: |
+        1. Workshop starten
+        2. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Steht auf dem Webspace in der Datei VERSION.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: hosting
+    attributes:
+      label: Webhoster und PHP-Version
+  - type: input
+    id: geraet
+    attributes:
+      label: Browser und Gerät
+  - type: textarea
+    id: protokoll
+    attributes:
+      label: Fehlerprotokoll
+      description: Passende Zeilen aus storage/error.log, ohne persönliche Daten.
+      render: text

@@ -1,0 +1,16 @@
+{
+  "name": "malzimail",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Development tools only. The program itself is in server/ and needs none of these packages.",
+  "scripts": {
+    "lint": "eslint --max-warnings=0 server",
+    "check": "npm run lint && cd server && vendor/bin/phpstan analyse --no-progress && vendor/bin/phpcs -q && vendor/bin/phpunit",
+    "test:browser": "node server/tests/browser/run.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "eslint": "^10.16.0"
+  }
+}

@@ -1,0 +1,45 @@
+# Deine Angaben für Impressum, Datenschutz und AGB
+#
+# So geht es: Benenne diese Datei in angaben.txt um. Schreibe hinter jeden Doppelpunkt deine Angabe und speichere.
+# Gibt es angaben.txt schon, ist nichts zu tun: Neue Versionen bringen nur diese Vorlage mit.
+# Die Seiten sind sofort aktuell. Zeilen mit # am Anfang sind nur Erklärungen.
+# Ausführliche Anleitung: docs/rechtstexte.md
+
+# --- Pflicht ---
+
+# So heißt dein Dienst auf den Rechtsseiten
+Name des Dienstes: malziMAIL
+
+# Die verantwortliche Person
+Vor- und Nachname:
+
+# Eine Postanschrift, kein Postfach
+Straße und Hausnummer:
+PLZ:
+Ort:
+Land: Österreich
+
+# Eine echte Adresse, die du regelmäßig liest
+Kontakt-E-Mail:
+
+# Die Firma, bei der deine Webseite liegt, zum Beispiel: IONOS SE
+Webhoster:
+
+# Datum deiner letzten Änderung, zum Beispiel: 20. Dezember 2026
+Stand:
+
+# --- Nur für Firmen und Vereine, sonst leer lassen ---
+
+# Der volle Name, zum Beispiel: Beispiel GmbH
+Firma:
+
+# Funktion der Person oben, zum Beispiel: Geschäftsführerin. Leer bedeutet: Inhaber
+Funktion:
+
+# Weitere Angaben für das Impressum. Du kannst eigene Zeilen ergänzen, immer „Bezeichnung: Wert“.
+# Zeilen ohne Wert werden nicht angezeigt. Vereine in Österreich tragen ihre ZVR-Zahl ein.
+UID:
+Firmenbuchnummer:
+Firmenbuchgericht:
+Gewerbebehörde:
+ZVR-Zahl:

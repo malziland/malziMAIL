@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Anleitungen und häufige Fragen
+    url: https://github.com/malziland/malziMAIL/blob/main/docs/README.md
+    about: Viele Fragen sind hier schon beantwortet.
+  - name: Sicherheitslücke melden
+    url: https://github.com/malziland/malziMAIL/security/policy
+    about: Bitte nie öffentlich, sondern vertraulich wie in SECURITY.md beschrieben.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 610" width="720" height="610" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle" role="img">
+<title>So arbeitet malziMAIL</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17677f"/></marker></defs>
+<rect width="720" height="610" rx="18" fill="#f8f6f2"/>
+<rect x="30" y="30" width="290" height="110" rx="14" fill="#ffffff" stroke="#17677f" stroke-width="2.5"/>
+<text x="175.0" y="80" font-size="27" font-weight="700" fill="#2f3e44">Teilnehmer:innen</text>
+<text x="175.0" y="114" font-size="22" fill="#5b6a70">im Browser</text>
+<rect x="400" y="30" width="290" height="110" rx="14" fill="#ffffff" stroke="#17677f" stroke-width="2.5"/>
+<text x="545.0" y="80" font-size="27" font-weight="700" fill="#2f3e44">Absender</text>
+<text x="545.0" y="114" font-size="22" fill="#5b6a70">z. B. Lernplattform</text>
+<rect x="30" y="250" width="290" height="110" rx="14" fill="#17677f" stroke="#17677f" stroke-width="2.5"/>
+<text x="175.0" y="300" font-size="27" font-weight="700" fill="#ffffff">malziMAIL</text>
+<text x="175.0" y="334" font-size="22" fill="#e3f0f4">auf deinem Webhosting</text>
+<rect x="400" y="250" width="290" height="110" rx="14" fill="#ffffff" stroke="#17677f" stroke-width="2.5"/>
+<text x="545.0" y="300" font-size="27" font-weight="700" fill="#2f3e44">Sammelpostfach</text>
+<text x="545.0" y="334" font-size="22" fill="#5b6a70">deiner Domain</text>
+<rect x="30" y="470" width="290" height="110" rx="14" fill="#ffffff" stroke="#17677f" stroke-width="2.5"/>
+<text x="175.0" y="520" font-size="27" font-weight="700" fill="#2f3e44">Datenbank</text>
+<text x="175.0" y="554" font-size="22" fill="#5b6a70">verschlüsselt</text>
+<rect x="400" y="470" width="290" height="110" rx="14" fill="#ffffff" stroke="#17677f" stroke-width="2.5"/>
+<text x="545.0" y="520" font-size="27" font-weight="700" fill="#2f3e44">Google-Bereich</text>
+<text x="545.0" y="554" font-size="22" fill="#5b6a70">gehört dir</text>
+<path d="M175 150V240" fill="none" stroke="#17677f" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M545 140V240" fill="none" stroke="#17677f" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M400 290H330" fill="none" stroke="#17677f" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M175 370V460" fill="none" stroke="#17677f" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M320 340H360V525H390" fill="none" stroke="#17677f" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="190" y="203" font-size="21" fill="#2f3e44" text-anchor="start">zeigt Posteingang</text>
+<text x="560" y="203" font-size="21" fill="#2f3e44" text-anchor="start">schickt Mail</text>
+<text x="375" y="400" font-size="21" fill="#2f3e44" text-anchor="start">legt Konten an und</text>
+<text x="375" y="428" font-size="21" fill="#2f3e44" text-anchor="start">löscht sie wieder</text>
+</svg>

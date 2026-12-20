@@ -1,0 +1,57 @@
+# Dependabot: keeps libraries, tools and CI actions up to date.
+#
+# Updates arrive once a month, batched into a few pull requests. Routine ones
+# are merged by the last job in ci.yml once every check is green.
+#
+# cooldown: a new version is only proposed after it has been public for that
+# many days, so that a broken or hijacked release is usually withdrawn before it
+# reaches us. GitHub does not apply it to security updates.
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#cooldown-
+#
+# Groups are split by dependency type on purpose: the merge job reads the type
+# from the pull request, which is only unambiguous when a group does not mix them.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    commit-message:
+      # "include: scope" appends (deps) or (deps-dev) itself.
+      prefix: chore
+      include: scope
+    open-pull-requests-limit: 5
+    groups:
+      development-dependencies:
+        patterns: ["*"]
+
+  - package-ecosystem: composer
+    directory: "/server"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # Part of the program: only patch and minor updates are merged automatically.
+      production-dependencies:
+        dependency-type: production
+      development-dependencies:
+        dependency-type: development
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      github-actions:
+        patterns: ["*"]

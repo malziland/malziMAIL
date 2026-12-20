@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="theme-color" content="#f9f7f4">
+<title>malziMAIL – Workshop-Mail</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/app.css">
+<script>(function(){try{if(localStorage.getItem('ml_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark">malziMAIL</span>
+    </a>
+    <div class="topbar__actions">
+      <span id="workshop-pill" class="meta-pill" hidden>Workshop aktiv</span>
+      <button class="theme-toggle" type="button" data-action="toggle-theme" aria-label="Farbschema wechseln" title="Hell/Dunkel umschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <h1 class="visually-hidden">Dein Workshop-Zugang</h1>
+
+  <section class="card reset" id="reset-notice" hidden>
+    <h2 class="reset__title" id="reset-title">Sitzung zurückgesetzt</h2>
+    <p id="reset-text">Deine Trainerin oder dein Trainer hat alle Zugänge zurückgesetzt. Deine bisherige Adresse und der zugehörige Google-Login gelten nicht mehr.</p>
+    <button type="button" id="reset-reload" class="btn btn--primary" aria-describedby="reset-title reset-text">Jetzt neue Adresse laden</button>
+  </section>
+
+  <!-- Login and inbox belong to the same address. Without a Google login (account
+       limit, error) the left card shows the plain mail address instead. -->
+  <div class="access-grid" id="step-main">
+    <section class="card" aria-labelledby="main-title">
+      <h2 id="main-title">Deine Mail-Adresse</h2>
+      <p class="help" id="address-help" role="status">Wird gleich erzeugt …</p>
+
+      <div id="google-block" hidden>
+        <p class="cred-label">E-Mail-Adresse (zugleich dein Login)</p>
+        <div class="address-row">
+          <input id="google-login" readonly value="" aria-label="E-Mail-Adresse / Google-Login">
+          <button id="google-login-copy" class="btn--icon" type="button" title="E-Mail kopieren" aria-label="E-Mail kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+        </div>
+        <p class="cred-label">Passwort</p>
+        <div class="address-row">
+          <input id="google-pass" readonly value="" aria-label="Google-Passwort">
+          <button id="google-pass-copy" class="btn--icon" type="button" title="Passwort kopieren" aria-label="Passwort kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+        </div>
+      </div>
+
+      <div id="mail-block">
+        <div class="address-row">
+          <input id="address" readonly value="" aria-label="Deine temporäre Mail-Adresse" placeholder="…">
+          <button id="copy" class="btn--icon" type="button" title="Adresse kopieren" aria-label="Adresse kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+        </div>
+      </div>
+
+      <p id="google-msg" class="notice" role="status" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="inbox-title">
+      <div class="inbox-head">
+        <h2 id="inbox-title">Posteingang</h2>
+        <span id="expires-info" class="meta-pill">…</span>
+      </div>
+      <p class="help" id="inbox-help">Hier erscheinen alle Mails an diese Adresse, automatisch. Kein Knopfdruck nötig.</p>
+      <ul class="messages" id="messages" hidden></ul>
+      <div class="empty" id="empty">
+        <div class="empty__pulse"></div>
+        <span id="inbox-status" role="status">Noch keine Nachrichten. Sobald eine Mail eintrifft, siehst du sie hier.</span>
+      </div>
+      <p id="inbox-news" class="visually-hidden" role="status"></p>
+    </section>
+  </div>
+
+</main>
+
+<div class="brand-watermark" aria-hidden="true">
+  <img class="wm-light" src="/img/brand/malziland-m-petrol.png" alt="">
+  <img class="wm-dark" src="/img/brand/malziland-m-white.png" alt="">
+</div>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>&copy; 2027 malziMAIL, powered by malziland</span>
+    <nav class="footer__links" aria-label="Rechtliches">
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <a href="/nutzungsbedingungen">AGB</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="detail" class="detail" aria-labelledby="detail-subject">
+  <div class="detail__head">
+    <div class="detail__head-text">
+      <h3 id="detail-subject"></h3>
+      <p id="detail-meta"></p>
+    </div>
+    <button class="detail__close" id="detail-close" aria-label="Schließen">&times;</button>
+  </div>
+  <div class="detail__body" id="detail-body"></div>
+</dialog>
+
+<script src="/theme.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

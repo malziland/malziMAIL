@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<phpunit bootstrap="vendor/autoload.php" cacheDirectory=".phpunit.cache" executionOrder="random"
+         failOnWarning="true" failOnNotice="true" failOnDeprecation="true" failOnRisky="true" failOnSkipped="true"
+         beStrictAboutOutputDuringTests="true" colors="false">
+    <testsuites><testsuite name="all"><directory>tests</directory></testsuite></testsuites>
+    <source><include><directory>src</directory></include></source>
+</phpunit>

@@ -1,0 +1,27 @@
+name: Idee vorschlagen
+description: Eine neue Funktion oder Verbesserung.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem würde das lösen?
+      description: Beschreib am besten eine Situation aus einem Workshop.
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Dein Vorschlag
+    validations:
+      required: true
+  - type: textarea
+    id: alternativen
+    attributes:
+      label: Andere Möglichkeiten, die du überlegt hast
+  - type: checkboxes
+    id: rahmen
+    attributes:
+      label: Passt es zum Projekt?
+      options:
+        - label: Die Idee passt zum Rahmen „eine Instanz, ein Betreiber, ein Workshop zur selben Zeit“.

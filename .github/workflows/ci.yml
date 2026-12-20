@@ -1,0 +1,212 @@
+# Continuous Integration: runs on every push to main, on pull requests and once a week.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # GitHub starts no run on main after an automatic merge (see the last job), and
+  # new security notices for libraries appear without any change here.
+  # In a public repository GitHub switches the schedule off after 60 days without
+  # activity; docs/veroeffentlichen.md says how to switch it on again.
+  schedule:
+    - cron: "23 5 * * 1"
+  # For a run by hand: Actions > CI > Run workflow.
+  workflow_dispatch:
+
+# Least privilege: jobs only read the checkout. Pinning this in the workflow
+# means it does not depend on the repository's default-permissions setting.
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep git's default-branch hint out of the log
+        run: git config --global init.defaultBranch main
+
+      # Actions are pinned to commit SHAs; Dependabot keeps them current.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm audit
+
+  server:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.5", "8.6"] # the oldest supported version and the current one
+    defaults:
+      run:
+        working-directory: server
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: "1"
+          MARIADB_DATABASE: malzimail_test
+          MARIADB_USER: malzimail_test
+          MARIADB_PASSWORD: local-test-only
+        ports: ["33911:3306"]
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-retries 20
+    steps:
+      - name: Keep git's default-branch hint out of the log
+        working-directory: ${{ github.workspace }} # server/ does not exist before the checkout
+        run: git config --global init.defaultBranch main
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: pcov
+
+      - run: composer install --no-interaction --no-progress
+      - run: vendor/bin/phpstan analyse --no-progress
+      - run: vendor/bin/phpcs -q
+      - name: Tests + line coverage (gate 80)
+        run: |
+          vendor/bin/phpunit --coverage-filter src --coverage-clover clover.xml
+          # shellcheck disable=SC2016 # PHP variables
+          php -r '$m = simplexml_load_file("clover.xml")->project->metrics; $p = 100 * $m["coveredstatements"] / $m["statements"]; printf("Lines: %.2f%%\n", $p); exit($p < 80 ? 1 : 0);'
+      - run: composer audit
+
+  # The release ZIP is built like for a real release, checked and started.
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep git's default-branch hint out of the log
+        run: git config --global init.defaultBranch main
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "8.5"
+          coverage: none
+
+      - name: Check the shell scripts
+        run: shellcheck scripts/*.sh .githooks/pre-commit
+      - name: Build and check the ZIP
+        run: scripts/paket.sh "$(node -p 'require("./package.json").version')" "$RUNNER_TEMP"
+
+  # The whole story in the Chrome of the runner, including accessibility (axe-core).
+  browser:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: "1"
+          MARIADB_DATABASE: malzimail_demo
+          MARIADB_USER: malzimail_test
+          MARIADB_PASSWORD: local-test-only
+        ports: ["33911:3306"]
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-retries 20
+    steps:
+      - name: Keep git's default-branch hint out of the log
+        run: git config --global init.defaultBranch main
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "8.6"
+          coverage: none
+
+      - run: npm ci
+      - run: composer install --no-interaction --no-progress --working-dir=server
+      - name: Browser test
+        timeout-minutes: 10
+        run: CHROME="$(command -v google-chrome)" npm run test:browser -- "$(mktemp -d)"
+
+  # Secret scan over every commit of every branch, not only over the pushed ones.
+  # Plain gitleaks with a fixed version and checksum: no third-party action, no licence key.
+  # Dependabot does not know this version; raise both lines by hand from
+  # https://github.com/gitleaks/gitleaks/releases
+  secret-scan:
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - name: Keep git's default-branch hint out of the log
+        run: git config --global init.defaultBranch main
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        working-directory: ${{ runner.temp }}
+        run: |
+          file="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO --retry 3 "https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION/$file"
+          echo "$GITLEAKS_SHA256  $file" | sha256sum --check --strict
+          tar -xzf "$file" gitleaks
+      - name: Secret scan (gitleaks)
+        run: scripts/geheimnisse.sh "$RUNNER_TEMP/gitleaks"
+
+  # Merge routine Dependabot updates without human involvement.
+  #
+  # `needs` is the entire safety gate: this job cannot start unless every other job
+  # went green, so the merge below is unconditional by design and needs neither
+  # `gh pr merge --auto` nor a branch protection rule. Keeping main unprotected is
+  # deliberate: the maintainer pushes to it directly.
+  #
+  # Workflow runs triggered by Dependabot get a read-only token by default; the
+  # `permissions` key raises it for this job only. The jobs that execute code from
+  # the pull request keep the read-only token from above.
+  #
+  # A merge with this token starts no new run on main. The pull request was tested
+  # as merged with main, and the weekly run checks main itself.
+  dependabot-auto-merge:
+    runs-on: ubuntu-latest
+    needs: [lint, server, package, browser, secret-scan]
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Fetch Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Merged: every update of a development tool, and patch or minor updates of
+      # everything else. Left open: major updates of the program's libraries and of
+      # GitHub Actions (Dependabot counts actions as production dependencies),
+      # because they can change behaviour that the checks do not cover.
+      # Merging only moves main forward; instances are updated by hand.
+      - name: Squash-merge the update
+        id: merge
+        if: >-
+          steps.meta.outputs.dependency-type == 'direct:development'
+          || steps.meta.outputs.update-type == 'version-update:semver-minor'
+          || steps.meta.outputs.update-type == 'version-update:semver-patch'
+        run: gh pr merge --squash --delete-branch "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Explain why this one was left open
+        if: steps.merge.outcome == 'skipped'
+        run: |
+          gh pr comment "$PR_URL" --body \
+            "Not merged automatically: this is not a patch or minor update. Needs a human look before merging."
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

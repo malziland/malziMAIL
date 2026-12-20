@@ -1,0 +1,10 @@
+# For hosts where the domain cannot point to the "public" folder directly.
+# Everything goes through public/, so that no other folder can be opened.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+  Require all denied
+</IfModule>
